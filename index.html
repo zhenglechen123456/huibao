@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>共同构建人类命运共同体 · 研读</title>
+<style>
+:root{
+  --paper:#F6F1E7; --red:#8B1E24; --gold:#B3894C; --ink:#211E1B; --grey:#7C766E;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
+  --sans:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+     background-image:radial-gradient(120% 90% at 12% 0%,#FBF7EF 0%,#F4EEE2 55%,#EFE8DA 100%);}
+body.phone-mode,html.phone-mode{overflow:auto;height:auto}
+
+/* ============ 大屏 ============ */
+.stage{position:fixed;inset:0;display:none;flex-direction:column;padding:5.2vh 6.4vw 4.4vh}
+body.stage-mode .stage{display:flex}
+body.stage-mode .phone{display:none}
+
+.topbar{display:flex;justify-content:space-between;align-items:baseline;
+        font-size:clamp(11px,1.05vw,15px);color:var(--grey);letter-spacing:.16em}
+.topbar b{color:var(--red);font-weight:600;letter-spacing:.1em}
+
+.viewport{flex:1;display:flex;align-items:center;position:relative}
+.frame{width:100%;animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.big{font-family:var(--serif);font-weight:700;font-size:clamp(58px,7.4vw,138px);
+     line-height:1.16;letter-spacing:.03em;color:var(--ink)}
+.mid{font-family:var(--serif);font-weight:700;font-size:clamp(40px,4.6vw,84px);
+     line-height:1.3;letter-spacing:.02em}
+.line{font-size:clamp(24px,2.55vw,48px);line-height:1.66;font-weight:400}
+.quote{font-family:var(--serif);font-size:clamp(30px,3.3vw,60px);line-height:1.58}
+.kicker{font-size:clamp(20px,2vw,34px);color:#6E6862;letter-spacing:.18em;margin-bottom:3.6vh}
+.pg{font-family:var(--sans);font-size:clamp(12px,1vw,16px);color:var(--gold);
+    vertical-align:super;letter-spacing:.06em;margin-left:.5em;font-weight:400}
+.red{color:var(--red)} .gold{color:var(--gold)}
+
+/* 进度 */
+.dots{display:flex;gap:9px;justify-content:center;padding-top:2.4vh}
+.dots i{width:7px;height:7px;border-radius:50%;background:#D9CFBC;transition:.3s;cursor:pointer}
+.dots i.on{background:var(--red);transform:scale(1.5)}
+
+/* S0 */
+.hero{display:flex;flex-direction:column;gap:4vh}
+.qr{position:absolute;right:3.4vw;bottom:8vh;text-align:center;display:none;z-index:3}
+.qr.on{display:block}
+.qr .box{width:14vh;height:14vh;border:1px dashed var(--gold);border-radius:4px;
+         display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:12px;letter-spacing:.1em}
+.qr small{display:block;margin-top:8px;font-size:clamp(11px,1vw,14px);color:var(--grey);letter-spacing:.08em}
+
+/* S1 */
+.two{display:flex;align-items:stretch;gap:5vw}
+.two .box{flex:1;padding:3.2vh 2.4vw;border-top:3px solid var(--red)}
+.two .box p{margin:0;font-size:clamp(22px,2.2vw,40px);line-height:1.6}
+.plus{display:flex;align-items:center;color:var(--gold);font-size:clamp(30px,3vw,54px);font-weight:300}
+
+/* S3 五条 */
+.bars{display:flex;flex-direction:column;gap:1.5vh;max-width:82%}
+.bar{display:flex;align-items:center;gap:1.2vw;padding:1.5vh 1.6vw;
+     background:#FFFDF8;border:1px solid #E4D9C4;border-left:4px solid var(--gold);
+     font-size:clamp(22px,2.5vw,46px);font-family:var(--serif);cursor:grab;user-select:none;
+     transition:.18s}
+.bar.dragging{opacity:.35}
+.bar.over{border-color:var(--red);transform:translateX(6px)}
+.bar .no{color:var(--gold);font-size:.62em;letter-spacing:.1em;min-width:1.6em}
+.hint{color:var(--grey);font-size:clamp(14px,1.3vw,20px);letter-spacing:.1em;margin-top:2.6vh}
+
+.map{display:grid;grid-template-columns:1fr auto auto;gap:1.4vh 1.6vw;align-items:baseline}
+.map .a{font-family:var(--serif);font-size:clamp(24px,2.6vw,48px)}
+.map .arrow{color:var(--gold);font-size:clamp(18px,1.8vw,30px)}
+.map .b{font-size:clamp(16px,1.5vw,26px);color:var(--grey);letter-spacing:.06em}
+
+/* S4 时间轴 */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;position:relative;padding-top:4vh}
+.tl:before{content:"";position:absolute;left:0;right:0;top:2.2vh;height:1px;background:var(--gold);opacity:.55}
+.tl .item{padding-top:1.6vh}
+.tl .yr{font-family:var(--serif);font-size:clamp(26px,2.8vw,52px);color:var(--red)}
+.tl .doc{margin-top:1.4vh;font-size:clamp(15px,1.4vw,24px);line-height:1.6}
+.tl .pr{margin-top:.8vh;font-size:clamp(13px,1.15vw,19px);color:var(--grey)}
+
+/* S4 五联竖条 */
+.cols{display:flex;height:78vh;width:100%;align-items:stretch}
+.col{flex:1;display:flex;align-items:center;justify-content:center;position:relative;
+     border-left:1px solid rgba(179,137,76,.30);
+     background:linear-gradient(180deg,rgba(255,253,248,.60),rgba(139,30,36,.035))}
+.col:first-child{border-left:none}
+.col .v{writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--serif);font-weight:900;line-height:1;
+  font-size:clamp(44px,16.2vh,188px);letter-spacing:.05em;
+  color:#241F1C;
+  text-shadow:.05em .062em 0 rgba(94,14,18,.55),
+              .1em .125em .16em rgba(94,14,18,.30);
+  opacity:0;transform:translateY(2.6vh);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.col.on .v{opacity:1;transform:none}
+.words{display:flex;flex-wrap:wrap;gap:1.2vw 2.4vw;margin-top:3vh}
+.words span{font-family:var(--serif);font-size:clamp(26px,3vw,56px)}
+
+/* 备注 */
+.notes{position:fixed;left:0;right:0;bottom:0;height:40vh;overflow:auto;background:#FFFDF8;
+  border-top:2px solid var(--red);padding:2.6vh 4.5vw;font-size:clamp(14px,1.3vw,20px);
+  line-height:2;display:none;z-index:9;box-shadow:0 -12px 34px rgba(139,30,36,.08)}
+.notes.on{display:block}
+.notes b{display:block;color:var(--red);font-size:.74em;letter-spacing:.24em;margin-bottom:1em}
+body.notes-on .stage{inset:0 0 40vh 0}
+
+/* 全篇导图 */
+.mind{position:relative;width:min(100%,135vh);max-height:82vh;margin:0 auto;
+  display:flex;flex-direction:column;justify-content:center;gap:3.4vh}
+.mlines{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.mcore{position:relative;z-index:1;align-self:center;width:38%;padding:1.9vh 1.6vw;text-align:center;
+  background:var(--red);color:#FBF7EF;border-radius:2px;box-shadow:0 12px 34px rgba(139,30,36,.20)}
+.mcore b{display:block;font-family:var(--serif);font-size:clamp(22px,1.75vw,32px);
+  line-height:1.42;letter-spacing:.05em;font-weight:700}
+.mcore i{display:block;margin-top:.45em;font-style:normal;
+  font-size:clamp(11px,.95vw,15px);opacity:.78;letter-spacing:.18em}
+.mrow{position:relative;z-index:1;display:flex;gap:2vw;justify-content:center;align-items:stretch}
+.mcard{flex:1 1 0;max-width:32%;padding:2.1vh 1.3vw;background:#FFFDF8;
+  border:1px solid #E4D9C4;border-top:2px solid var(--gold);box-shadow:0 8px 22px rgba(33,30,27,.055);
+  display:flex;flex-direction:column;justify-content:center}
+.mrow1 .mcard{max-width:34%}
+.mt{font-family:var(--serif);font-size:clamp(20px,1.6vw,29px);font-weight:700;letter-spacing:.02em}
+.mt em{font-style:normal;font-size:.48em;color:var(--gold);letter-spacing:.1em;margin-left:.7em}
+.mb{margin-top:.85em;font-size:clamp(14px,1.1vw,19px);color:#4A453F;line-height:1.62}
+.msrc{margin-top:1.2vh;text-align:center;font-size:clamp(11px,.95vw,14px);
+  color:var(--gold);letter-spacing:.16em}
+
+/* 四个不会改变 */
+.four{display:flex;flex-direction:column;gap:3.6vh}
+.frow{display:flex;align-items:flex-start;gap:1.6vw;padding-left:1.3vw;border-left:3px solid var(--gold);
+  opacity:0;transform:translateY(2.2vh);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.frow.on{opacity:1;transform:none}
+.fno{font-family:var(--serif);color:var(--gold);font-size:clamp(20px,1.9vw,34px);line-height:1.1;padding-top:.3em}
+.ft{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.1vw,60px);line-height:1.25;letter-spacing:.02em}
+.fd{margin-top:.5em;font-size:clamp(15px,1.35vw,24px);color:var(--grey);letter-spacing:.04em}
+
+/* 统计条 */
+.tblock{margin-bottom:6vh}
+.tblock:last-child{margin-bottom:0}
+.tq{font-size:clamp(15px,1.35vw,23px);color:var(--grey);letter-spacing:.1em;margin-bottom:1.6vh}
+.tbar{display:flex;height:9vh;border-radius:2px;overflow:hidden;box-shadow:0 8px 22px rgba(33,30,27,.06)}
+.tseg{display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.2vw,42px);
+  transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.tseg.a{background:var(--red);color:#FBF7EF}
+.tseg.b{background:#3A342C;color:#FBF7EF}
+.tn{width:3.4em;background:transparent;border:none;color:inherit;font:inherit;text-align:center;
+  outline:none;-webkit-appearance:none;appearance:none;cursor:inherit}
+.tn::-webkit-outer-spin-button,.tn::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tlabels{display:flex;justify-content:space-between;margin-top:1.2vh;
+  font-size:clamp(13px,1.15vw,20px);color:#4A453F;letter-spacing:.06em}
+
+/* 占位 */
+.todo{border:1px dashed var(--gold);padding:4vh 3vw;color:var(--grey);
+      font-size:clamp(16px,1.6vw,28px);letter-spacing:.08em;line-height:2}
+
+/* ============ 手机 ============ */
+.phone{display:none;padding:0 0 12vh}
+body.phone-mode .phone{display:block}
+.card{min-height:88vh;display:flex;flex-direction:column;justify-content:center;
+      padding:9vh 7vw;border-bottom:1px solid #E6DCC8}
+.card .k{font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:3vh}
+.card p{margin:0 0 1.15em;font-size:17.5px;line-height:1.95}
+.card .h{font-family:var(--serif);font-size:27px;line-height:1.55;font-weight:700;margin-bottom:1.2em}
+.card .q{font-family:var(--serif);font-size:21px;line-height:1.8}
+.card small{font-size:12.5px;color:var(--grey);letter-spacing:.05em;line-height:1.9}
+.btn{display:block;width:100%;margin-top:2.4vh;padding:16px;border:1px solid var(--red);
+     background:transparent;color:var(--red);font-family:var(--sans);font-size:16px;
+     letter-spacing:.18em;border-radius:2px;cursor:pointer;transition:.2s}
+.btn:active{background:var(--red);color:var(--paper)}
+.btn.sel{background:var(--red);color:var(--paper)}
+.reveal{margin-top:2.2vh;padding:2.4vh 4vw;border-left:2px solid var(--gold);
+        background:#FFFDF8;font-size:16px;line-height:1.9;display:none;animation:rise .5s both}
+.reveal.on{display:block}
+.reveal .src{display:block;margin-top:1.2em;font-size:12px;color:var(--gold);letter-spacing:.1em}
+.arrows{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}
+.arrows button{width:38px;height:38px;border:1px solid #DDD2BC;background:#FFFDF8;
+               border-radius:2px;font-size:15px;color:var(--grey)}
+.diff{margin-top:16px;font-size:14px;color:var(--red);letter-spacing:.06em;min-height:1.4em}
+.oneline{width:100%;margin-top:2.2vh;padding:15px 14px;border:1px solid #DDD2BC;background:#FFFDF8;
+  font-size:17px;font-family:var(--sans);color:var(--ink);border-radius:2px;outline:none;letter-spacing:.04em}
+.oneline:focus{border-color:var(--red)}
+.idwrap{margin-top:3.4vh}
+.idcard{border:1px solid var(--gold);background:#FFFDF8;padding:4vh 6vw;text-align:center;
+  position:relative;box-shadow:0 10px 30px rgba(33,30,27,.06)}
+.idcard:before{content:"";position:absolute;inset:6px;border:1px solid rgba(179,137,76,.35);pointer-events:none}
+.idt{font-family:var(--serif);font-size:21px;letter-spacing:.5em;color:var(--red);margin-bottom:.7em;
+  text-indent:.5em}
+.ids{font-size:8.5px;letter-spacing:.28em;color:var(--gold);margin-bottom:2.6em}
+.idq{font-family:var(--serif);font-size:19px;line-height:1.85;color:var(--ink)}
+.idf{margin-top:2.8em;font-size:11.5px;color:var(--grey);letter-spacing:.1em;line-height:2}
+
+.footlink{position:fixed;left:0;right:0;bottom:0;padding:10px;text-align:center;
+          font-size:12px;color:var(--grey);background:linear-gradient(transparent,#F6F1E7 60%);letter-spacing:.08em}
+@media (min-width:900px){ body.phone-mode .card{max-width:720px;margin:0 auto} }
+</style>
+</head>
+<body class="stage-mode">
+
+<div class="stage">
+  <div class="topbar"><span><b id="s-label">入场</b></span>
+    <span>← → 翻帧　N 备注</span></div>
+  <div class="viewport"><div class="frame" id="frame"></div></div>
+  <div class="qr" id="qrSlot"><div class="box">二维码</div><small>已入场 <b id="cnt">27</b> 人</small></div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<div class="phone" id="phone"></div>
+<div class="notes" id="notes"></div>
+
+<script>
+/* ==================================================================
+   文案数据区 —— 只改这里。frames 是逐帧上屏，phone 是手机页。
+   帧与帧之间就是你 Word 里的 ---
+   ================================================================== */
+const DATA = [
+  {
+    id:"S0", label:"入场", time:"0:00–0:40",
+    note:"大家请扫描屏幕右下角的二维码参与互动。今天，我们小组决定不讲 PPT。我们决定换个方式，让大家更有参与感：从现在开始，在座的每一位都是 2017 年 1 月 18 日坐在万国宫里的代表。接下来十二分钟，你们要做三个决定。",
+    frames:[{kind:"hero",
+      big:["世界怎么了，我们怎么办"],
+      sub:["《共同构建人类命运共同体》研读","二〇一七年一月十八日 · 联合国日内瓦总部"],
+      qr:true}],
+    phone:{k:"入席", lines:[
+      "你已入座。",
+      "一九五四年，周恩来总理在这里出席会议；",
+      "一九七一年，中国在这里拿回了联合国的合法席位。",
+      "",
+      "今天，你是坐在万国宫里的代表之一。",
+      "接下来的十二分钟，你要做三个决定。"], btn:"入席"}
+  },
+  {
+    id:"S1", label:"两个判断", time:"0:40–2:20",
+    note:"让我们来看看结果。在这篇文献中，“各国相互联系、相互依存，全球命运与共、休戚相关”和“人类也正处在一个挑战层出不穷、风险日益增多的时代”这两句话出现在同一页上。习近平主席提到这两句话，并不是让我们做二选一——实际上，在他看来，这两句话是同时成立的：世界确实在撕裂，但也确实在变得更相互依存。这样的现状让“构建人类命运共同体”一词更有分量，因为这样的构建恰恰是要改变一个趋势，改变世界的分裂，让人类团结起来。",
+    frames:[
+      {kind:"big", kicker:"近百年来，人类共同的愿望只有四个字：", big:["和平","发展"]},
+      {kind:"mid", mid:["然而，这项任务至今远远没有完成。"]},
+      {kind:"two", left:["人类也正处在一个挑战层出不穷、","风险日益增多的时代。"], pgL:"562",
+        right:["各国相互联系、相互依存，","全球命运与共、休戚相关。"], pgR:"562"}
+    ],
+    phone:{k:"第一个决定", q:"作为代表，你更愿意先承认哪一句？",
+      opts:[
+        {t:"A　世界经济增长乏力，金融危机阴云不散，发展鸿沟日益突出。",
+         r:"兵戎相见时有发生，冷战思维和强权政治阴魂不散，恐怖主义、难民危机、重大传染性疾病、气候变化等非传统安全威胁持续蔓延。", s:"原文 · 562",
+         ask:"那你为什么还坐在这间屋子里？"},
+        {t:"B　各国相互联系、相互依存，全球命运与共、休戚相关。",
+         r:"和平力量的上升远远超过战争因素的增长，和平、发展、合作、共赢的时代潮流更加强劲。", s:"原文 · 562",
+         ask:"既然是命运与共，为什么还需要「构建」？"}
+      ]}
+  },
+  {
+    id:"S2", label:"三问", time:"2:20–3:40",
+    note:"习近平主席刚刚在达沃斯开完会。在达沃斯，各方谈的都是不确定性，人们对未来既寄予期待又感到困惑。在探讨“世界怎么了”之前，他提出，我们应该扪心自问：我们从哪里来、现在在哪里、将到哪里去。问这三个问题是为了在近一百年的历史中发现：人类走到今天，共同的愿望总结起来就是：和平，发展。",
+    frames:[
+      {kind:"q3", items:["我们从哪里来？","现在在哪里？","将到哪里去？"], pg:"561"},
+      {kind:"hist", rows:[
+        ["两次世界大战","殖民地人民觉醒　摆脱枷锁、争取独立"],
+        ["冷战结束","扩大合作、共同发展"]]},
+      {kind:"mid", mid:["这一百多年全人类的共同愿望，","就是和平与发展。"], pg:"562"}
+    ],
+    phone:{k:"没有投票", lines:[
+      "我们从哪里来？","现在在哪里？","将到哪里去？"]}
+  },
+  {
+    id:"S3", label:"五个世界", time:"3:40–7:00",
+    note:"“五个世界”是我们记得最熟的一段，也是最容易被讲成五句并列口号的一段。但请看到前面的一句话：国际社会要从伙伴关系、安全格局、经济发展、文明交流、生态建设等方面作出努力。五个“世界”对应的是这五个方面的结果。一把刀上有很多工具，人类遇到什么问题，就用其中一个来解决。中国呼吁世界共同打造的不是五个终点，而是一套可以切实解决人类各方面问题的工具。",
+    frames:[
+      {kind:"sort", start:["普遍安全","持久和平","清洁美丽","共同繁荣","开放包容"],
+        hint:"请一位同学上台，把五张字条拖成他／她心里的顺序"},
+      {kind:"map", rows:[
+        ["坚持对话协商 — 持久和平的世界","伙伴关系"],
+        ["坚持共建共享 — 普遍安全的世界","安全格局"],
+        ["坚持合作共赢 — 共同繁荣的世界","经济发展"],
+        ["坚持交流互鉴 — 开放包容的世界","文明交流"],
+        ["坚持绿色低碳 — 清洁美丽的世界","生态建设"]]},
+      {kind:"quote", quote:"大道至简，实干为要。构建人类命运共同体，关键在行动。",
+        quote2:"国际社会要从伙伴关系、安全格局、经济发展、文明交流、生态建设等方面作出努力。", pg:"565"},
+      {kind:"quote", quote:"「如果我们能为我们这个世界打造一把精巧的瑞士军刀就好了，人类遇到了什么问题，就用其中一个工具来解决它。」", pg:"569"}
+    ],
+    phone:{k:"第二个决定", q:"把这五个「世界」排成你心里的顺序。",
+      sort:["普遍安全","持久和平","清洁美丽","共同繁荣","开放包容"],
+      origin:["持久和平","普遍安全","共同繁荣","开放包容","清洁美丽"]}
+  },
+  {
+    id:"S4", label:"基本遵循", time:"7:00–8:30",
+    note:"这里其实是在回答一个问题：中国提“人类命运共同体”，是不是要另起一套秩序、另立一个山头？我们的回答是——不。从历史来看：1648 年威斯特伐利亚和约，确立平等和主权；1864 年日内瓦公约，确立人道主义；1945 年联合国宪章；1955 年万隆会议的和平共处五项原则。然后说：这些原则应该成为基本遵循。接着是五段话：主权平等、沟通协商、国际法治、开放包容、人道主义。第一条就是主权平等，“内政不容干涉”（563）。这一句，是中国给自己也是给别人立的规矩。",
+    frames:[
+      {kind:"timeline", items:[
+        ["1648","威斯特伐利亚和约","平等与主权"],
+        ["1864","日内瓦公约","国际人道主义"],
+        ["1945","联合国宪章","四大宗旨 · 七项原则"],
+        ["1955","万隆会议","和平共处五项原则"]]},
+      {kind:"quote", quote:"国际关系演变积累了一系列公认的原则。",
+        quote2:"这些原则应该成为构建人类命运共同体的基本遵循。", pg:"563"},
+      {kind:"cols", steps:5, words:["主权平等","沟通协商","国际法治","开放包容","人道主义"]}
+    ],
+    phone:{k:"点开看原文", q:"五条基本遵循", expand:[
+      ["主权平等","主权平等，真谛在于国家不分大小、强弱、贫富，主权和尊严必须得到尊重，内政不容干涉。","563"],
+      ["沟通协商","沟通协商是化解分歧的有效之策，政治谈判是解决冲突的根本之道。","564"],
+      ["国际法治","不能搞双重标准，不能「合则用、不合则弃」。","564"],
+      ["开放包容","世界命运应该由各国共同掌握，国际规则应该由各国共同书写，全球事务应该由各国共同治理，发展成果应该由各国共同分享。","564"],
+      ["人道主义","避免人道主义问题政治化，坚持人道主义援助非军事化。","565"]]}
+  },
+  {
+    id:"S5", label:"四个不会改变", time:"8:30–10:45",
+    note:"前面的演讲里，对中国着墨不多，直到第九页才提到：“很多人关心中国的政策走向，国际社会也有很多议论。在这里，我给大家一个明确的回答。”先世界，后中国。这个顺序的处理是修辞，也是立场。以和邦国是文明的底色，“顺风车”是发展的姿态，九十多个伙伴是关系的存量，“第一个签字”是身份的来历。而在我们的教材里，这四句话就来自第二节的四个小标题：坚持走和平发展道路、推动构建新型国际关系、坚决维护国家主权安全发展利益、坚持外交为民。原文是承诺，而教材是原则。承诺是对着人说的，而原则是对着制度写的。演讲原文说“同九十多个国家和区域组织建立了不同形式的伙伴关系”；而教材中，则已经是“与 110 多个国家和地区组织”。六年的时间，多了二十个伙伴。我问大家哪一条最难，但其实这个问题没有标准答案：承诺之所以是承诺，正因为它难。",
+    frames:[{kind:"four", steps:4, pg:"569—572", rows:[
+      ["一","维护世界和平的决心","「以和邦国」「和而不同」「以和为贵」"],
+      ["二","促进共同发展的决心","欢迎各国搭「顺风车」"],
+      ["三","打造伙伴关系的决心","同九十多个国家和区域组织"],
+      ["四","支持多边主义的决心","第一个在联合国宪章上签字"]
+    ]}],
+    phone:{k:"最后问一句", q:"四条里，你觉得最难做到的是哪条？",
+      pick:["维护世界和平","促进共同发展","打造伙伴关系","支持多边主义"],
+      after:"这个问题没有标准答案 —— 承诺之所以是承诺，正因为它难。"}
+  },
+  {
+    id:"S6", label:"收尾", time:"10:45–11:10",
+    note:"最后，想在大家看完我们的分享之后给自己留下一句话，这句话会出现在大家的代表证上，可以截屏留念一下。",
+    frames:[{kind:"tally", blocks:[
+      {q:"第一次 · 你更愿意先承认哪一句", a:["先承认分裂",0], b:["先承认依存",0]},
+      {q:"第二次 · 你的排序和原文", a:["一致",0], b:["不一致",0]}
+    ]}],
+    phone:{k:"最后", card:true}
+  },
+  {
+    id:"S7", label:"全篇", time:"11:10–12:30",
+    note:"然后，我们来总结一下这篇文献，也就是这篇演讲稿。第一，我们从追问“世界怎么了，我们怎么办”开始，再问我们从哪里来、现在在哪里、将到哪里去，最后导向当前世界上所有人的共同愿望：和平与发展。第二，我们提出实现和平与发展愿望的中国方案：构建人类命运共同体，实现共赢共享。第三，我们追溯历史，得到五条公认原则和基本遵循：主权平等、沟通协商、国际法治、开放包容、人道主义。第四，我们要做出行动，共同建设五个世界：坚持对话协商，建设一个持久和平的世界；坚持共建共享，建设一个普遍安全的世界；坚持合作共赢，建设一个共同繁荣的世界；坚持交流互鉴，建设一个开放包容的世界；坚持绿色低碳，建设一个清洁美丽的世界。第五，我们做出四个承诺：中国维护世界和平的决心不会改变，中国促进共同发展的决心不会改变，中国打造伙伴关系的决心不会改变，中国支持多边主义的决心不会改变。以上就是我们小组的文献阅读分享，谢谢大家！",
+    frames:[{kind:"mind",
+      center:{t:"世界怎么了，我们怎么办", p:"561"},
+      cards:[
+        {x:416,  y:360, t:"一 · 追问", p:"561—563",
+          b:"两次大战 · 殖民地觉醒 · 冷战结束｜共同愿望：和平与发展"},
+        {x:1184, y:360, t:"二 · 方案", p:"563—564",
+          b:"构建人类命运共同体｜实现共赢共享"},
+        {x:288,  y:684, t:"三 · 遵循", p:"563—565",
+          b:"1648 · 1864 · 1945 · 1955｜→ 主权 · 协商 · 法治 · 包容 · 人道"},
+        {x:800,  y:684, t:"四 · 行动", p:"565—569",
+          b:"伙伴 · 安全 · 经济 · 文明 · 生态｜→ 五个世界"},
+        {x:1312, y:684, t:"五 · 承诺", p:"569—572",
+          b:"四个「不会改变」｜和平 · 发展 · 伙伴 · 多边"}
+      ]}]
+  }
+];
+
+/* ================= 渲染 ================= */
+const $ = s => document.querySelector(s);
+const SERIF = ["持久和平","普遍安全","共同繁荣","开放包容","清洁美丽"];
+let si = 0, fi = 0, st = 0;
+
+const isStage = !(/mode=phone/.test(location.search));
+const MODE = isStage ? "stage-mode" : "phone-mode";
+document.body.className = MODE;
+document.documentElement.className = MODE;
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+function renderFrame(){
+  const sc = DATA[si];
+  $("#s-label").textContent = sc.label;
+  const box = $("#frame");
+  box.innerHTML = "";
+  const f = sc.frames ? sc.frames[fi] : null;
+  document.getElementById("qrSlot").classList.toggle("on", !!(f && f.qr));
+  if (sc.todo || !f){ box.innerHTML = `<div class="todo">${esc(sc.todo||"")}<br><span style="font-size:.7em">这一场等你的 Word</span></div>`; drawDots(); syncNotes(); return; }
+  const el = document.createElement("div");
+  switch(f.kind){
+    case "hero":
+      el.className="hero";
+      el.innerHTML = `<div class="big">${f.big.map(x=>esc(x)).join("<br>")}</div>
+        <div class="line" style="color:var(--grey);font-size:clamp(16px,1.4vw,24px);letter-spacing:.1em;line-height:2.1">${f.sub.map(esc).join("<br>")}</div>`;
+      break;
+    case "big":
+      el.innerHTML = `<div style="text-align:center">
+        <div class="kicker">${esc(f.kicker)}</div>
+        <div class="big">${f.big.map(esc).join("<br>")}</div></div>`;
+      break;
+    case "mid":
+      el.innerHTML = `<div class="mid" style="text-align:center">${f.mid.map(esc).join("<br>")}</div>`;
+      break;
+    case "two":
+      el.innerHTML = `<div class="two">
+        <div class="box"><p>${f.left.map(esc).join("<br>")}</p></div>
+        <div class="plus">＋</div>
+        <div class="box"><p>${f.right.map(esc).join("<br>")}</p></div></div>`;
+      break;
+    case "q3":
+      el.innerHTML = `<div class="big" style="font-size:clamp(46px,5.2vw,96px);line-height:1.55;text-align:center">
+        ${f.items.map(esc).join("<br>")}</div>`;
+      break;
+    case "hist":
+      el.innerHTML = `<div style="display:flex;flex-direction:column;gap:4.5vh">` +
+        f.rows.map(([a,b])=>`<div style="display:flex;align-items:baseline;gap:2.2vw;flex-wrap:wrap">
+          <span class="mid" style="font-size:clamp(28px,3vw,58px);min-width:8em">${esc(a)}</span>
+          <span class="gold" style="font-size:clamp(20px,2vw,38px)">⟶</span>
+          <span class="quote" style="font-size:clamp(22px,2.3vw,44px)">${esc(b)}</span></div>`).join("") +
+        `</div>`;
+      break;
+    case "sort": el.appendChild(buildSort(f, true)); break;
+    case "map":
+      el.innerHTML = `<div class="map">` + f.rows.map(([a,b])=>
+        `<div class="a">${esc(a)}</div><div class="arrow">→</div><div class="b">${esc(b)}</div>`).join("") + `</div>`;
+      break;
+    case "quote":
+      el.innerHTML = `<div class="quote">${esc(f.quote)}</div>` +
+        (f.quote2?`<div class="quote" style="margin-top:3.4vh">${esc(f.quote2)}</div>`:"");
+      break;
+    case "timeline":
+      el.innerHTML = `<div class="tl">` + f.items.map(([y,d,p])=>
+        `<div class="item"><div class="yr">${esc(y)}</div><div class="doc">${esc(d)}</div><div class="pr">${esc(p)}</div></div>`).join("") + `</div>`;
+      break;
+    case "cols": {
+      el.innerHTML = `<div class="cols">` + f.words.map(w=>
+        `<div class="col"><span class="v">${esc(w)}</span></div>`).join("") + `</div>`;
+      requestAnimationFrame(paintSteps);
+      break;
+    }
+    case "four": {
+      el.innerHTML = `<div class="four">` + f.rows.map(([n,t,d])=>
+        `<div class="frow"><div class="fno">${esc(n)}</div>
+          <div><div class="ft">${esc(t)}</div><div class="fd">${esc(d)}</div></div></div>`).join("") + `</div>`;
+      requestAnimationFrame(paintSteps);
+      break;
+    }
+    case "tally": {
+      el.innerHTML = f.blocks.map((b,bi)=>
+        `<div class="tblock">
+           <div class="tq">${esc(b.q)}</div>
+           <div class="tbar" data-b="${bi}">
+             <div class="tseg a" data-k="a"><input class="tn" type="number" value="${b.a[1]}" min="0"></div>
+             <div class="tseg b" data-k="b"><input class="tn" type="number" value="${b.b[1]}" min="0"></div>
+           </div>
+           <div class="tlabels"><span>${esc(b.a[0])}</span><span>${esc(b.b[0])}</span></div>
+         </div>`).join("");
+      el.querySelectorAll(".tbar").forEach(bar=>{
+        const bi = +bar.dataset.b;
+        const sa = bar.querySelector(".tseg.a"), sb = bar.querySelector(".tseg.b");
+        const ia = sa.querySelector(".tn"), ib = sb.querySelector(".tn");
+        const widths = ()=>{
+          const A = Math.max(0, f.blocks[bi].a[1] | 0), B = Math.max(0, f.blocks[bi].b[1] | 0), T = A+B;
+          sa.style.width = (T ? A/T*100 : 50) + "%";
+          sb.style.width = (T ? B/T*100 : 50) + "%";
+        };
+        const all = ()=>{ widths(); ia.value = f.blocks[bi].a[1]; ib.value = f.blocks[bi].b[1]; };
+        sa.onclick = e=>{ if (e.target === ia) return; f.blocks[bi].a[1]++; all(); };
+        sb.onclick = e=>{ if (e.target === ib) return; f.blocks[bi].b[1]++; all(); };
+        ia.oninput = ()=>{ f.blocks[bi].a[1] = Math.max(0, parseInt(ia.value || "0", 10) || 0); widths(); };
+        ib.oninput = ()=>{ f.blocks[bi].b[1] = Math.max(0, parseInt(ib.value || "0", 10) || 0); widths(); };
+        widths();
+      });
+      break;
+    }
+    case "mind": {
+      const cards = f.cards.map(c=>
+        `<div class="mcard"><div class="mt">${esc(c.t)}</div>
+         <div class="mb">${esc(c.b).replace(/｜/g,"<br>")}</div></div>`);
+      el.innerHTML = `<div class="mind">
+        <div class="mcore"><b>${esc(f.center.t)}</b></div>
+        <div class="mrow mrow1">${cards.slice(0,2).join("")}</div>
+        <div class="mrow mrow2">${cards.slice(2).join("")}</div>
+        <svg class="mlines"></svg>
+      </div>`;
+      requestAnimationFrame(()=>{ drawMind(el); setTimeout(()=>drawMind(el), 180); });
+      break;
+    }
+    case "words":
+      el.innerHTML = `<div class="words">` + f.words.map(w=>`<span>${esc(w)}</span>`).join("") + `</div>`;
+      break;
+  }
+  box.appendChild(el);
+  drawDots();
+  syncNotes();
+}
+
+/* 导图连线：按实际位置算 */
+function drawMind(el){
+  const mind = el.querySelector(".mind");
+  if (!mind) return;
+  const svg = mind.querySelector(".mlines");
+  const core = mind.querySelector(".mcore");
+  if (!svg || !core) return;
+  const b = mind.getBoundingClientRect();
+  const c = core.getBoundingClientRect();
+  const y0 = c.bottom - b.top;
+  const xa = c.left - b.left, xz = c.right - b.left;
+  svg.setAttribute("viewBox", "0 0 " + Math.round(b.width) + " " + Math.round(b.height));
+  let d = "";
+  mind.querySelectorAll(".mcard").forEach(card=>{
+    const r = card.getBoundingClientRect();
+    const cx = r.left - b.left + r.width / 2;
+    const cy = r.top - b.top - 6;
+    const sx = Math.max(xa + 16, Math.min(xz - 16, cx));
+    d += "M" + Math.round(sx) + "," + Math.round(y0) + "L" + Math.round(cx) + "," + Math.round(cy);
+  });
+  svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#B3894C" stroke-width="1.6" opacity=".5"/>';
+}
+
+/* 主讲词 */
+function syncNotes(){
+  const n = document.getElementById("notes");
+  if (!n.classList.contains("on")) return;
+  const sc = DATA[si];
+  n.innerHTML = `<b>${sc.label}　主讲词</b>` +
+    (sc.note ? esc(sc.note) : "（这一场还没有主讲词）");
+}
+
+function drawDots(){
+  const d = $("#dots"); d.innerHTML = "";
+  const n = DATA[si].frames ? DATA[si].frames.length : 1;
+  for(let i=0;i<n;i++){
+    const e = document.createElement("i");
+    if(i===fi) e.className="on";
+    e.onclick = ()=>{ fi=i; st=0; renderFrame(); };
+    d.appendChild(e);
+  }
+}
+
+/* 拖拽排序 */
+function buildSort(f, stage){
+  const wrap = document.createElement("div");
+  wrap.className = "bars";
+  const list = f.start ? f.start.slice() : f.sort.slice();
+  let dragEl = null;
+
+  function paint(){
+    wrap.innerHTML = "";
+    list.forEach((t,i)=>{
+      const b = document.createElement("div");
+      b.className = "bar"; b.draggable = true;
+      b.innerHTML = `<span class="no">${String(i+1).padStart(2,"0")}</span><span>${esc(t)}</span>`;
+      b.addEventListener("dragstart", e=>{ dragEl=b; b.classList.add("dragging"); });
+      b.addEventListener("dragend", ()=>{ b.classList.remove("dragging"); dragEl=null; });
+      b.addEventListener("dragover", e=>{ e.preventDefault(); if(dragEl&&dragEl!==b) b.classList.add("over"); });
+      b.addEventListener("dragleave", ()=> b.classList.remove("over"));
+      b.addEventListener("drop", e=>{
+        e.preventDefault(); b.classList.remove("over");
+        if(!dragEl||dragEl===b) return;
+        const from = list.indexOf(dragEl.dataset.t), to = list.indexOf(b.dataset.t);
+        list.splice(to,0,list.splice(from,1)[0]); paint();
+      });
+      b.dataset.t = t;
+      wrap.appendChild(b);
+    });
+  }
+  paint();
+  if (f.hint){
+    const h = document.createElement("div");
+    h.className="hint"; h.textContent = f.hint;
+    const box = document.createElement("div"); box.appendChild(wrap); box.appendChild(h); return box;
+  }
+  return wrap;
+}
+
+/* ================= 手机 ================= */
+function renderPhone(){
+  const root = $("#phone"); root.innerHTML = "";
+  DATA.forEach(sc=>{
+    const c = document.createElement("div"); c.className="card";
+    let h = `<div class="k">${sc.id}　${sc.time}</div>`;
+    if (sc.todo){ h += `<div class="todo">${esc(sc.todo)}</div>`; c.innerHTML = h; root.appendChild(c); return; }
+    const p = sc.phone || {};
+    if (p.lines) h += p.lines.map(t=> t===""?`<p style="height:.7em"></p>`:`<p>${esc(t)}</p>`).join("");
+    if (p.q) h += `<div class="q">${esc(p.q)}</div>`;
+    if (p.opts) h += p.opts.map((o,i)=>
+      `<button class="btn" data-i="${i}">${esc(o.t)}</button>
+       <div class="reveal" id="rv${sc.id}${i}">${esc(o.r)}
+       <div style="margin-top:.9em;color:var(--red)">${esc(o.ask)}</div></div>`).join("");
+    if (p.sort) h += `<div class="bars" id="psort"></div><div class="diff" id="pdiff"></div>`;
+    if (p.expand) h += p.expand.map(([t,r])=>
+      `<details style="margin:.6em 0"><summary style="cursor:pointer;padding:.55em 0;font-size:17px">${esc(t)}</summary>
+       <div class="reveal on" style="margin-top:.4em">${esc(r)}</div></details>`).join("");
+    if (p.pick) h += p.pick.map(t=>`<button class="btn pk">${esc(t)}</button>`).join("") +
+      `<div class="reveal" id="pk${sc.id}">${esc(p.after)}</div>`;
+    if (p.card) h += `<input class="oneline" maxlength="20" placeholder="二十字以内">
+      <button class="btn mk">生成代表证</button><div class="idwrap"></div>`;
+    if (p.btn) h += `<button class="btn">${esc(p.btn)}</button>`;
+    c.innerHTML = h;
+    if (p.opts){
+      c.querySelectorAll(".btn").forEach(btn=>{
+        btn.onclick = ()=>{
+          c.querySelectorAll(".btn").forEach(b=>b.classList.remove("sel"));
+          btn.classList.add("sel");
+          c.querySelectorAll(".reveal").forEach(r=>r.classList.remove("on"));
+          document.getElementById("rv"+sc.id+btn.dataset.i).classList.add("on");
+        };
+      });
+    }
+    if (p.sort){
+      const list = p.sort.slice();
+      const host = c.querySelector("#psort"), diff = c.querySelector("#pdiff");
+      function paint(){
+        host.innerHTML = "";
+        list.forEach((t,i)=>{
+          const row = document.createElement("div");
+          row.className="bar"; row.style.cursor="default";
+          row.innerHTML = `<span class="no">${String(i+1).padStart(2,"0")}</span><span>${esc(t)}</span>
+            <span class="arrows"><button>↑</button><button>↓</button></span>`;
+          const [up,dn] = row.querySelectorAll(".arrows button");
+          up.onclick = ()=>{ if(i>0){[list[i-1],list[i]]=[list[i],list[i-1]]; paint();} };
+          dn.onclick = ()=>{ if(i<list.length-1){[list[i+1],list[i]]=[list[i],list[i+1]]; paint();} };
+          host.appendChild(row);
+        });
+        const d = list.filter((t,i)=>t!==p.origin[i]).length;
+        diff.textContent = d===0 ? "和原文的顺序完全一致。" : `你和原文的顺序差 ${d} 处。`;
+      }
+      paint();
+    }
+    if (p.pick){
+      c.querySelectorAll(".btn.pk").forEach(b=>{
+        b.onclick = ()=>{
+          c.querySelectorAll(".btn.pk").forEach(x=>x.classList.remove("sel"));
+          b.classList.add("sel");
+          const rv = document.getElementById("pk"+sc.id);
+          if (rv) rv.classList.add("on");
+        };
+      });
+    }
+    if (p.card){
+      const inp = c.querySelector(".oneline"), box = c.querySelector(".idwrap");
+      c.querySelector(".mk").onclick = ()=>{
+        const v = (inp.value || "").trim() || "世界怎么了，我们怎么办";
+        const no = String(Math.floor(Math.random()*900) + 100);
+        box.innerHTML = `<div class="idcard">
+            <div class="idt">代 表 证</div>
+            <div class="ids">COMMUNITY OF SHARED FUTURE</div>
+            <div class="idq">「${esc(v)}」</div>
+            <div class="idf">二〇一七年一月十八日<br>联合国日内瓦总部 · 第 ${no} 号</div>
+          </div>`;
+      };
+    }
+    root.appendChild(c);
+  });
+  const foot = document.createElement("div");
+  foot.className="footlink";
+  foot.innerHTML = `大屏版：<span style="color:var(--red)">?mode=stage</span>`;
+  root.appendChild(foot);
+}
+
+/* ================= 导航 ================= */
+function curFrame(){ const sc = DATA[si]; return sc.frames ? sc.frames[fi] : null; }
+function stepsOf(){ const f = curFrame(); return (f && f.steps) ? f.steps : 0; }
+function paintSteps(){
+  const f = curFrame(); if (!f || !f.steps) return;
+  const sel = f.kind === "cols" ? ".col" : f.kind === "four" ? ".frow" : null;
+  if (!sel) return;
+  document.querySelectorAll("#frame " + sel).forEach((n,i)=>{
+    n.classList.toggle("on", i < st);
+  });
+}
+function next(){
+  const sc = DATA[si];
+  const n = sc.frames ? sc.frames.length : 1;
+  if (st < stepsOf()){ st++; paintSteps(); return; }
+  if (fi < n-1){ fi++; st = 0; }
+  else if (si < DATA.length-1){ si++; fi = 0; st = 0; }
+  renderFrame();
+}
+function prev(){
+  if (st > 0){ st--; paintSteps(); return; }
+  if (fi > 0) fi--;
+  else if (si > 0){ si--; fi = 0; }
+  const f = DATA[si].frames ? DATA[si].frames[fi] : null;
+  st = (f && f.steps) ? f.steps : 0;
+  renderFrame();
+}
+document.addEventListener("keydown", e=>{
+  if (!isStage) return;
+  if (["ArrowRight","ArrowDown","PageDown"," ","Enter"].includes(e.key)){ e.preventDefault(); next(); }
+  if (["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); prev(); }
+  if (e.key === "Home"){ si=0; fi=0; st=0; renderFrame(); }
+  if (e.key === "End"){ si=DATA.length-1; fi=0; st=0; renderFrame(); }
+  if (e.key === "n" || e.key === "N"){
+    const n = document.getElementById("notes");
+    n.classList.toggle("on");
+    document.body.classList.toggle("notes-on");
+    syncNotes();
+  }
+});
+
+if (isStage){ renderFrame(); } else { renderPhone(); }
+window.addEventListener("resize", ()=>{ if(isStage) renderFrame(); });
+</script>
+</body>
+</html>
