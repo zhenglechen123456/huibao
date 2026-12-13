@@ -49,8 +49,10 @@ body.stage-mode .phone{display:none}
 .hero{display:flex;flex-direction:column;gap:4vh}
 .qr{position:absolute;right:3.4vw;bottom:8vh;text-align:center;display:none;z-index:3}
 .qr.on{display:block}
-.qr .box{width:14vh;height:14vh;border:1px dashed var(--gold);border-radius:4px;
-         display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:12px;letter-spacing:.1em}
+.qr .box{width:15vh;height:15vh;border:1px solid var(--gold);border-radius:2px;padding:7px;
+         background:#fff;display:flex;align-items:center;justify-content:center;
+         box-shadow:0 6px 18px rgba(33,30,27,.08)}
+.qr .box img{width:100%;height:100%;object-fit:contain;display:block}
 .qr small{display:block;margin-top:8px;font-size:clamp(11px,1vw,14px);color:var(--grey);letter-spacing:.08em}
 
 /* S1 */
@@ -206,7 +208,7 @@ body.phone-mode .phone{display:block}
   <div class="topbar"><span><b id="s-label">入场</b></span>
     <span>← → 翻帧　N 备注</span></div>
   <div class="viewport"><div class="frame" id="frame"></div></div>
-  <div class="qr" id="qrSlot"><div class="box">二维码</div><small>已入场 <b id="cnt">27</b> 人</small></div>
+  <div class="qr" id="qrSlot"><div class="box"><img alt="扫码参与" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAAOEAQMAAADDgG14AAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAD40lEQVR4nO3dQXLiOhAGYE3NgmWOwFE4GhzNR+EIWbJIxRMP7qgl25nUQN6rMN+/oWjk/pSlSrJSisg3yc9xM89p2NvXl7ePXVeeM5XP9euP7Z4vRCKRSCQSiUQikfio4kaPqXx4+zxVMTKXc+tOzKPbMpFIJBKJRCKRSCQS7yfu67OvSVyZyNiOjEwNhlZ8SkOJRCKRSCQSiUQi8R8WD7X8ksSu9VQ+l2aRRyQSiUQikUgkEonE/1Gccrw+EIk+p1oKsbQTIRKJRCKRSCQSiUTiV4td+vVjqW/YRfm0fGouh9iFSCQSiUQikUgkEh9a3EhuPdZNuOdl65W9uY0QiUQikUgkEolEIvEu4idyrA9cynXHbbiWp128n3N5P74fwLw5RCKRSCQSiUQikfjNxJXVXJx7zEmtn7ZbH2qDfJ5yGj2+32BCJBKJRCKRSCQSicT7iqfml+Z1tbFuwnVz63Nsh5zrLysnLYlEIpFIJBKJRCKR+PdirPO6rJy0jMzl/qTlp0IkEolEIpFIJBKJjydO6ZZtUy5deU6/ZddNZE68xba+N0ckEolEIpFIJBKJxNvFWD9OOV4HxknLrpz35obSbMJdlmpkPw+pFSKRSCQSiUQikUgk3i5+kJX1Y06aSOQwLnKuv/7oRhOJRCKRSCQSiUTiQ4pzj3wnyTCXS33f7bntsdG6z4ezJhKJRCKRSCQSiUTiX4hP6YF5QJy07MR8AHOspzW7A5ivaX6p7yuRSCQSiUQikUgk/iti16MTp8RVJW2P3wcch7LIfn6qrRKJRCKRSCQSiUQi8TYx+oyLX9ZOWu6SeFpv0OU8jy7vJy2JRCKRSCQSiUQikXgfMZ2djF27lfXjihhHKi/zz2kiMeUkljpFIpFIJBKJRCKRSHxMcd8OjgeGssjGSctofVo+kf4SIpFIJBKJRCKRSCR+iTguk8qXNJHjtRSX+ofYpSu/EIlEIpFIJBKJRCLxHuIfchjfV4RxpDL2Do/LHml0Kc1Kk0gkEolEIpFIJBIfWvzgJbQ4UjmlE+fW8d/VdumpVM5inQeRSCQSiUQikUgkEu8jPpdFduvlUharwhUxjzzXrxt3khCJRCKRSCQSiUTi44j7+kzcSZKWbVOmkZckH9vb+0v507nHlbfYiEQikUgkEolEIpH4pWLXZ2il3dgsFHOib60QiUQikUgkEolEIvE/EVMubbs4UhnpRnf5/PqRSCQSiUQikUgkEr+p2KVfzaWs3DQSEzk0rX9n+kuGsnZ7P5FIJBKJRCKRSCQSbxM3kteP3UTm9HeSDG05xNSASCQSiUQikUgkEol3EUW+SX4BQO6Wgzev7kgAAAAASUVORK5CYII="></div><small>扫码参与</small></div>
   <div class="dots" id="dots"></div>
 </div>
 
@@ -353,7 +355,11 @@ const $ = s => document.querySelector(s);
 const SERIF = ["持久和平","普遍安全","共同繁荣","开放包容","清洁美丽"];
 let si = 0, fi = 0, st = 0;
 
-const isStage = !(/mode=phone/.test(location.search));
+const qm = new URLSearchParams(location.search).get("mode");
+const isMobile = /Mobi|Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+const isStage = qm === "stage" ? true
+              : qm === "phone" ? false
+              : (!isMobile && window.innerWidth >= 820);
 const MODE = isStage ? "stage-mode" : "phone-mode";
 document.body.className = MODE;
 document.documentElement.className = MODE;
