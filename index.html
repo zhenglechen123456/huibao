@@ -172,6 +172,9 @@ body.phone-mode .phone{display:block}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;
   transition:opacity .62s ease;z-index:50}
+.card.warn{font-family:var(--serif);font-weight:700;text-align:center;color:#F9E3C2;
+  font-size:clamp(24px,6.4vw,38px);line-height:1.95;letter-spacing:.12em}
+.card.warn>div{display:block}
 .card .k{font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:2.6vh}
 .card p{margin:0 0 1.1em;font-size:17.5px;line-height:1.95}
 .card .h{font-family:var(--serif);font-size:27px;line-height:1.55;font-weight:700;margin-bottom:1.2em}
@@ -752,6 +755,13 @@ function renderPhone(){
     }
     stage.appendChild(c); cards.push(c);
   });
+
+  const warn = document.createElement("div");
+  warn.className = "card warn";
+  warn.innerHTML = `<div>未经主持人允许，</div><div>请勿点击下一页</div>`;
+  stage.appendChild(warn);
+  cards.splice(1, 0, warn);
+
   const bar = document.createElement("div");
   bar.className = "pbar";
   bar.innerHTML = `<button id="pPrev">‹</button><span id="pPos"></span><button id="pNext">下一屏 ›</button>`;
