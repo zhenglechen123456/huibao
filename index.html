@@ -168,6 +168,10 @@ body.phone-mode .phone{display:block}
 .card{display:none;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
       flex-direction:column;justify-content:safe center;padding:7vh 7vw 4vh;box-sizing:border-box}
 .card.cur{display:flex}
+.card.cur.in{animation:cardIn .62s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;
+  transition:opacity .62s ease;z-index:50}
 .card .k{font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:2.6vh}
 .card p{margin:0 0 1.1em;font-size:17.5px;line-height:1.95}
 .card .h{font-family:var(--serif);font-size:27px;line-height:1.55;font-weight:700;margin-bottom:1.2em}
@@ -756,13 +760,31 @@ function renderPhone(){
   const show = i=>{
     pi = Math.max(0, Math.min(total-1, i));
     cards.forEach((c,k)=> c.classList.toggle("cur", k === pi));
+    bar.style.display = (pi === 0) ? "none" : "flex";
     document.getElementById("pPos").textContent = (pi+1) + " / " + total;
     document.getElementById("pPrev").disabled = pi === 0;
     document.getElementById("pNext").disabled = pi === total-1;
     cards[pi].scrollTop = 0;
+    cards[pi].classList.remove("in");
+    void cards[pi].offsetWidth;
+    cards[pi].classList.add("in");
   };
   document.getElementById("pPrev").onclick = ()=> show(pi-1);
   document.getElementById("pNext").onclick = ()=> show(pi+1);
+
+  const fade = document.createElement("div");
+  fade.className = "fade";
+  root.appendChild(fade);
+  const enter = ()=>{
+    fade.style.opacity = 1;
+    setTimeout(()=>{
+      show(1);
+      setTimeout(()=>{ fade.style.opacity = 0; }, 120);
+    }, 640);
+  };
+  const firstBtn = cards[0].querySelector(".btn");
+  if (firstBtn) firstBtn.onclick = enter;
+
   show(0);
 }
 
