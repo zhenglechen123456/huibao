@@ -191,7 +191,7 @@ body.phone-mode .phone{display:block}
 .arrows{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}
 .arrows button{width:38px;height:38px;border:1px solid #DDD2BC;background:#FFFDF8;
                border-radius:2px;font-size:15px;color:var(--grey)}
-.diff{margin-top:16px;font-size:14px;color:var(--red);letter-spacing:.06em;min-height:1.4em}
+.diff{margin-top:16px;font-size:14px;color:var(--gold);letter-spacing:.06em;min-height:1.4em}
 .oneline{width:100%;margin-top:2.2vh;padding:15px 14px;border:1px solid #DDD2BC;background:#FFFDF8;
   font-size:17px;font-family:var(--sans);color:var(--ink);border-radius:2px;outline:none;letter-spacing:.04em}
 .oneline:focus{border-color:var(--red)}
@@ -206,6 +206,95 @@ body.phone-mode .phone{display:block}
 .idf{margin-top:2.8em;font-size:11.5px;color:var(--grey);letter-spacing:.1em;line-height:2}
 
 .footlink{display:none}
+
+/* ===== 模板风格：深红 + 香槟金 ===== */
+:root{
+  --paper:#8A0F0A; --red:#7A0F0B; --gold:#C9A05A; --ink:#FBF0E2;
+  --grey:rgba(246,220,180,.70);
+}
+body{
+  background:
+    radial-gradient(closest-side at 50% -6%, rgba(255,186,126,.22), rgba(255,186,126,0) 62%),
+    radial-gradient(circle at 50% -2%, rgba(255,255,255,.14) 0 96px, rgba(255,255,255,0) 98px),
+    radial-gradient(circle at 50% -2%, rgba(255,255,255,.10) 0 132px, rgba(255,255,255,0) 134px),
+    radial-gradient(ellipse at 50% -18%,#C2402F 0%,#A31B12 24%,#8A0F0A 48%,#6B0503 74%,#470201 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+}
+.topbar{color:rgba(246,220,180,.72)}
+.topbar b{color:var(--gold);letter-spacing:.14em}
+.dots i{background:rgba(255,255,255,.22)}
+.dots i.on{background:var(--gold)}
+.kicker{color:rgba(246,220,180,.82)}
+.big,.mid,.quote{color:#F9E3C2}
+.line{color:#F3DFC6}
+.red{color:var(--gold)}
+.gold{color:var(--gold)}
+.two .box{border-top-color:var(--gold);background:#F2E1C6;color:#6E0F0B;
+  box-shadow:0 14px 34px rgba(20,2,1,.30);padding:3.4vh 2.5vw;
+  border:1px solid rgba(201,160,90,.45);border-top:3px solid var(--gold)}
+.two .box p{color:#6E0F0B;font-size:clamp(18px,1.88vw,33px);line-height:1.58;letter-spacing:.01em}
+.two .plus,.plus{color:var(--gold)}
+.map .a{color:#F9E3C2}
+.map .b{color:rgba(246,220,180,.72)}
+.map .arrow{color:var(--gold)}
+.tl:before{background:var(--gold);opacity:.6}
+.tl .yr{color:var(--gold)}
+.tl .doc{color:#F9E3C2}
+.tl .pr{color:rgba(246,220,180,.66)}
+.bar{background:#FFFDF8;color:#7A0F0B;border-color:#E9DCC4;border-left-color:var(--gold);
+  box-shadow:0 10px 26px rgba(30,4,3,.28)}
+.bar .no{color:#B07C3A}
+.hint{color:rgba(246,220,180,.66)}
+.frow .ft{color:#F9E3C2}
+.fd{color:rgba(246,220,180,.72)}
+.fno{color:var(--gold)}
+.frow{border-left-color:var(--gold)}
+.tq{color:rgba(246,220,180,.82)}
+.tseg.a{background:#7A0F0B;color:#FBF0E2;box-shadow:inset 0 0 0 1px rgba(201,160,90,.55)}
+.tseg.b{background:var(--gold);color:#4A1C00}
+.tbar{box-shadow:0 12px 30px rgba(30,4,3,.3)}
+.tlabels{color:rgba(246,220,180,.88)}
+.mcard{background:#FFFDF8;border-color:#E9DCC4;box-shadow:0 12px 30px rgba(30,4,3,.30)}
+.mcard .mt{color:#7A0F0B}
+.mcard .mb{color:#4A3A32}
+.mcore{background:#7A0F0B;box-shadow:0 14px 36px rgba(20,2,1,.42);border:1px solid rgba(201,160,90,.5)}
+.mcore b{color:#F9E3C2}
+.mcore i{color:rgba(246,220,180,.75)}
+.mlines path{stroke:#C9A05A !important;opacity:.75 !important}
+.msrc{display:none}
+.cols .col{background:linear-gradient(180deg,#FFFDF8,#FAF0E2);border-left-color:rgba(201,160,90,.55)}
+.cols .col .v{color:#7A0F0B;
+  text-shadow:.05em .062em 0 rgba(120,10,8,.30),.1em .125em .18em rgba(120,10,8,.16)}
+.notes{background:#FFFDF8;color:#2B1A14;border-top-color:var(--gold)}
+.notes b{color:#8B0000}
+.qr .box{border-color:var(--gold);background:#fff;box-shadow:0 10px 26px rgba(20,2,1,.35)}
+.qr small{color:rgba(246,220,180,.82)}
+.overtitle{letter-spacing:.42em;font-size:clamp(13px,1.15vw,20px);
+  color:rgba(246,220,180,.72);margin-bottom:3.2vh}
+.hsub{margin-top:2.2vh;font-size:clamp(14px,1.2vw,21px);letter-spacing:.24em;color:rgba(246,220,180,.80)}
+.hdate{margin-top:1.5vh;font-size:clamp(17px,1.5vw,27px);letter-spacing:.26em;color:#F5E0C0}
+.hsrc{margin-top:1.4vh;font-size:clamp(12px,1vw,17px);letter-spacing:.20em;color:rgba(246,220,180,.55)}
+.hrule{width:64%;height:1px;margin:4.4vh auto 0;background:rgba(201,160,90,.35)}
+.bdeco{margin-top:2.2vh;text-align:center;
+  font-size:clamp(12px,1.05vw,18px);letter-spacing:.42em;color:rgba(246,220,180,.52)}
+/* 手机 */
+.card .q{color:#F9E3C2}
+.btn{border-color:var(--gold);color:#F3D6AC}
+.btn:active,.btn.sel{background:var(--gold);color:#4A1C00}
+.reveal{background:rgba(255,253,248,.08);border-left-color:var(--gold);color:#F6E3CB}
+.reveal .src{color:var(--gold)}
+.oneline{background:rgba(255,253,248,.08);border-color:rgba(201,160,90,.55);color:#FBF0E2}
+.oneline:focus{border-color:var(--gold)}
+.idcard{background:#FFFDF8;border-color:var(--gold);box-shadow:0 14px 34px rgba(20,2,1,.4)}
+.idt{color:#8B0000}
+.ids{color:#B07C3A}
+.idq{color:#5A1206}
+.idf{color:#7C6A5C}
+.pbar{background:rgba(26,3,2,.78);border-top-color:rgba(201,160,90,.42)}
+.pbar button{background:transparent;color:#F6E3CB;border-color:rgba(201,160,90,.55)}
+.pbar span{color:rgba(246,220,180,.72)}
+.todo{color:rgba(246,220,180,.75);border-color:var(--gold)}
 </style>
 </head>
 <body class="stage-mode">
@@ -233,6 +322,7 @@ const DATA = [
     frames:[{kind:"hero",
       big:["世界怎么了，我们怎么办"],
       sub:["《共同构建人类命运共同体》研读","二〇一七年一月十八日 · 联合国日内瓦总部"],
+      src:"《习近平著作选读》第一卷 · 人民出版社",
       qr:true}],
     phone:{k:"入席", lines:[
       "你已入座。",
@@ -384,8 +474,16 @@ function renderFrame(){
   switch(f.kind){
     case "hero":
       el.className="hero";
-      el.innerHTML = `<div class="big">${f.big.map(x=>esc(x)).join("<br>")}</div>
-        <div class="line" style="color:var(--grey);font-size:clamp(16px,1.4vw,24px);letter-spacing:.1em;line-height:2.1">${f.sub.map(esc).join("<br>")}</div>`;
+      el.style.alignItems = "center";
+      el.style.textAlign = "center";
+      el.style.gap = "0";
+      el.innerHTML = `<div class="overtitle">文 献 研 读 · 小 组 汇 报</div>
+        <div class="big" style="font-size:clamp(52px,6.6vw,118px)">${f.big.map(x=>esc(x)).join("<br>")}</div>
+        <div class="hsub">${esc(f.sub[0]||"")}</div>
+        <div class="hdate">${esc(f.sub[1]||"")}</div>
+        <div class="hsrc">${esc(f.src||"")}</div>
+        <div class="hrule"></div>
+        <div class="bdeco">岁／月／峥／嵘　　山／河／依／旧</div>`;
       break;
     case "big":
       el.innerHTML = `<div style="text-align:center">
@@ -584,7 +682,7 @@ function renderPhone(){
     if (p.opts) h += p.opts.map((o,i)=>
       `<button class="btn" data-i="${i}">${esc(o.t)}</button>
        <div class="reveal" id="rv${sc.id}${i}">${esc(o.r)}
-       <div style="margin-top:.9em;color:var(--red)">${esc(o.ask)}</div></div>`).join("");
+       <div style="margin-top:.9em;color:var(--gold)">${esc(o.ask)}</div></div>`).join("");
     if (p.sort) h += `<div class="bars" id="psort"></div><div class="diff" id="pdiff"></div>`;
     if (p.expand) h += p.expand.map(([t,r])=>
       `<details style="margin:.6em 0"><summary style="cursor:pointer;padding:.55em 0;font-size:17px">${esc(t)}</summary>
